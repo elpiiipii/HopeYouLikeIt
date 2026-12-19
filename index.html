@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday</title>
+<meta name="claude:search" content="A dark, glowing birthday love letter page with soft pink petals drifting in the background . The letter fades in paragraph by paragraph in italic serif text, celebrating a girlfriend's birthday with appreciation and hope for meeting soon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#030204;--pink:#ff7aa8;--soft:#ffd0df;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);font-family:Georgia,"Noto Serif",serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#scroll{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top,0px) + 70px) 26px calc(env(safe-area-inset-bottom,0px) + 90px);-webkit-overflow-scrolling:touch}
+#letter{max-width:560px;margin:0 auto;text-align:center}
+.tag{font:11px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);margin-bottom:18px}
+h1{font-weight:400;font-style:italic;font-size:clamp(38px,10vw,64px);line-height:1.1;text-shadow:0 0 30px #ff3d7f99;margin-bottom:46px}
+p{font-style:italic;font-size:clamp(18px,4.6vw,23px);line-height:1.75;color:var(--soft);text-shadow:0 0 22px #ff3d7f55;margin-bottom:34px}
+.r{opacity:0;transform:translateY(18px);transition:opacity 1.8s ease,transform 1.8s ease}
+.r.on{opacity:1;transform:none}
+.sign{font-size:clamp(22px,6vw,30px);color:#fff;margin-bottom:8px}
+.from{font-family:system-ui,sans-serif;font-style:normal;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+.heart{display:block;font-size:26px;color:var(--pink);margin:50px 0 10px;text-shadow:0 0 24px #ff3d7f}
+#gate{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);cursor:pointer;text-align:center;padding:24px;transition:opacity 1.2s}
+#gate h2{font-weight:400;font-style:italic;font-size:clamp(32px,8vw,56px)}
+#gate p{font:12px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);animation:p 1.6s ease-in-out infinite;margin:0;text-shadow:none}
+@keyframes p{50%{opacity:.3}}
+.h{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="scroll"><div id="letter"></div></div>
+<div id="gate"><h2>For you ♡</h2><p>Tap to open</p></div>
+<script>
+var HER = "Rihab";
+var ME  = "Adam";
+
+var PARTS = [
+ "Today is yours, so I wanted to spend a little of it telling you what you are to me. Nothing grand. Just the truth.",
+ "I love your voice. I don’t think you know what it does to me. Whatever you’re saying, even if it’s nothing, everything else gets quieter and my whole day gets softer.",
+ "I love your smile, the way it turns up and makes everything feel warmer. I love your eyes, which I could get lost in and not mind at all. And you’re so pretty, really, in a way that doesn’t need an occasion. Today is just a good excuse to say it out loud.",
+ "But what stays with me most is how you care. You notice me, you check on me, you make me feel like I’m not carrying things alone. You love me in a way that feels steady and real, and I never take that for granted.",
+ "Around you I feel calm, wanted, and like the best version of myself. You make me happy in the easiest way, and you do it without even trying.",
+ "I’m hopeful about the day we finally meet: hearing your voice without a screen in between, a first real hug, and all the little memories we’ll get to make after. Nothing big planned. Just good ones, together.",
+ "For now, today is about you. I hope it’s full of laughter, cake, people who adore you, and everything you deserve. I’m so glad you were born, and so glad you’re mine."
+];
+
+var L=document.getElementById('letter'),h='<div class="tag r">a little something</div><h1 class="r">Happy Birthday,<br>'+HER+'</h1>';
+PARTS.forEach(function(t){h+='<p class="r">'+t+'</p>'});
+h+='<span class="heart r">♡</span><p class="sign r">Happy birthday, my love.</p><p class="from r">— '+ME+'</p>';
+L.innerHTML=h;
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{root:document.getElementById('scroll'),threshold:.25});
+function startReveal(){document.querySelectorAll('.r').forEach(function(el){io.observe(el)})}
+
+// drifting glowing petals / points
+var cv=document.getElementById('c'),x=cv.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),P=[];
+function rs(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D}
+addEventListener('resize',rs);rs();
+for(var i=0;i<90;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.4+.8,v:Math.random()*.00022+.00008,s:Math.random()*6.28,a:Math.random()*.5+.25,g:Math.random()<.2});
+function draw(t){
+ x.clearRect(0,0,W,H);
+ P.forEach(function(p){
+  p.y+=p.v;if(p.y>1.05){p.y=-.05;p.x=Math.random()}
+  var px=(p.x+Math.sin(t/3000+p.s)*.02)*W,py=p.y*H;
+  x.beginPath();x.arc(px,py,p.r*D,0,6.28);
+  x.fillStyle=p.g?'rgba(150,210,110,'+p.a*.6+')':'rgba(255,122,168,'+p.a+')';
+  x.shadowColor=p.g?'#7fd05a':'#ff3d7f';x.shadowBlur=14*D;x.fill();
+ });
+ requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw);
+
+document.getElementById('gate').addEventListener('click',function(){
+ var g=this;g.style.opacity=0;setTimeout(function(){g.classList.add('h')},1200);
+ startReveal();
+});
+</script>
+</body>
+</html>
